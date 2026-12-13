@@ -1,270 +1,266 @@
 import React, { useState } from 'react';
-import { FiPhone, FiMail, FiMapPin, FiClock, FiSend, FiCheck, FiX } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
 import SafeIcon from '../common/SafeIcon';
 import { submitContactForm } from '../config/api';
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', or null
+const initialFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  service: '',
+  message: ''
+};
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+const repairOptions = [
+  ['cooler-repair', 'Cooler की मरम्मत'],
+  ['fan-repair', 'Fan की मरम्मत'],
+  ['iron-repair', 'Iron की मरम्मत'],
+  ['mixer-repair', 'Mixer या grinder की मरम्मत'],
+  ['other-appliance', 'दूसरा उपकरण']
+];
+
+const mainAddress = 'Shiv nagar, Punpun, Bandh chauraha, NH-83, Pin code - 804453';
+const oldAddress = 'Rajendra Awasiya School, Ramesh Colony, Dariyapur Road, Kurthaul 804453';
+const mapAddress = 'G445+C3';
+const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapAddress)}&output=embed`;
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
+
+const Contact = () => {
+  const [formData, setFormData] = useState(initialFormData);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    const fieldValue = name === 'phone'
+      ? value.replace(/[^0-9]/g, '').slice(0, 10)
+      : value;
+
+    setFormData((current) => ({
+      ...current,
+      [name]: fieldValue
+    }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
       await submitContactForm(formData);
       setSubmitStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
-        message: ''
-      });
+      setFormData(initialFormData);
     } catch (error) {
-      console.error('Form submission error:', error);
+      console.error('Contact form submission error:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
-      
-      // Clear status after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus(null);
-      }, 5000);
+      window.setTimeout(() => setSubmitStatus(null), 5000);
     }
   };
 
-  const contactInfo = [
-    {
-      icon: FiPhone,
-      title: 'Phone',
-      info: '+91 93345 39594',
-      link: 'tel:+919334539594',
-      color: '#3B82F6'
-    },
-    {
-      icon: FiMail,
-      title: 'Email',
-      info: 'hello@vishwakarmaelectric.in',
-      link: 'mailto:hello@vishwakarmaelectric.in',
-      color: '#10B981'
-    },
-    {
-      icon: FiMapPin,
-      title: 'Address',
-      info: 'Rajendra Awasiya School, Ramesh Colony, Dariyapur Road, Kurthaul 804453',
-      link: 'https://maps.google.com/?q=25.557917,85.125111',
-      color: '#F59E0B'
-    },
-    {
-      icon: FiClock,
-      title: 'Hours',
-      info: 'Mon-Sat: 8AM-7PM, Sun: 9AM-5PM',
-      link: '#',
-      color: '#EF4444'
-    }
-  ];
-
   return (
-    <section id="contact" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-block">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Get In Touch
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Ready to get started? Contact us today for a free consultation and quote
-            </p>
-          </div>
+    <section id="contact" className="bg-slate-50 py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+            संपर्क करें
+          </span>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            उपकरण की मरम्मत करवानी है?
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-600">
+            बताइए किस उपकरण में समस्या है, या दुकान आने से पहले हमें कॉल करें।
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="h-full">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="relative">
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                </div>
-                <div className="relative">
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email"
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="relative">
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Your Phone"
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                </div>
-                <div className="relative">
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <option value="">Select Service</option>
-                    <option value="house-wiring">House Wiring</option>
-                    <option value="appliance-repair">Appliance Repair</option>
-                    <option value="safety-consultation">Safety Consultation</option>
-                    <option value="emergency-service">Emergency Service</option>
-                    <option value="maintenance">Maintenance</option>
-                    <option value="installation">Installation</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="relative">
-                <textarea
-                  name="message"
-                  value={formData.message}
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          >
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="space-y-2 text-sm font-medium text-slate-700">
+                आपका नाम
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
                   onChange={handleChange}
-                  placeholder="Your Message"
-                  rows="5"
+                  autoComplete="name"
                   required
                   disabled={isSubmitting}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-300 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
+                  placeholder="नाम"
                 />
-              </div>
+              </label>
 
-              {/* Status Messages */}
-              {submitStatus === 'success' && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex items-center space-x-3">
-                  <SafeIcon icon={FiCheck} className="text-green-600 text-xl flex-shrink-0" />
-                  <div>
-                    <p className="text-green-800 font-medium">Message sent successfully!</p>
-                    <p className="text-green-600 text-sm">We'll get back to you within 24 hours.</p>
-                  </div>
-                </div>
-              )}
-
-              {submitStatus === 'error' && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center space-x-3">
-                  <SafeIcon icon={FiX} className="text-red-600 text-xl flex-shrink-0" />
-                  <div>
-                    <p className="text-red-800 font-medium">Failed to send message</p>
-                    <p className="text-red-600 text-sm">Please try again or contact us directly.</p>
-                  </div>
-                </div>
-              )}
-
-              <div className="w-full">
-                <button
-                  type="submit"
+              <label className="space-y-2 text-sm font-medium text-slate-700">
+                ईमेल
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
                   disabled={isSubmitting}
-                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white py-4 px-8 rounded-lg font-semibold text-lg transition-colors duration-300 flex items-center justify-center space-x-2 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <SafeIcon icon={FiSend} />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
+                  placeholder="you@example.com"
+                />
+              </label>
+            </div>
 
-          {/* Contact Info & Map */}
-          <div className="space-y-8">
-            {/* Contact Info */}
-            <div className="grid grid-cols-1 gap-6">
-              {contactInfo.map((info, index) => (
-                <div
-                  key={index}
-                  className="block p-6 bg-gray-50 rounded-lg hover:bg-blue-50 transition-all duration-300 cursor-pointer"
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = info.color + '10';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = '#f9fafb';
-                  }}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="space-y-2 text-sm font-medium text-slate-700">
+                फ़ोन नंबर
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  autoComplete="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]{10}"
+                  maxLength={10}
+                  required
+                  disabled={isSubmitting}
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
+                  placeholder="10 अंकों का फ़ोन नंबर"
+                  title="कृपया 10 अंकों का फ़ोन नंबर दर्ज करें"
+                />
+              </label>
+
+              <label className="space-y-2 text-sm font-medium text-slate-700">
+                उपकरण
+                <select
+                  name="service"
+                  value={formData.service}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
                 >
+                  <option value="">उपकरण चुनें</option>
+                  {repairOptions.map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="block space-y-2 text-sm font-medium text-slate-700">
+              समस्या क्या है?
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                rows="5"
+                required
+                disabled={isSubmitting}
+                className="w-full resize-y rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
+                placeholder="उपकरण का मॉडल, यदि पता हो, और उसमें आ रही समस्या बताएँ"
+              />
+            </label>
+
+            {submitStatus && (
+              <p
+                role="status"
+                className={`rounded-xl p-4 text-sm ${
+                  submitStatus === 'success'
+                    ? 'bg-emerald-50 text-emerald-800'
+                    : 'bg-red-50 text-red-800'
+                }`}
+              >
+                {submitStatus === 'success'
+                  ? 'आपका संदेश भेज दिया गया है। संपर्क करने के लिए धन्यवाद।'
+                  : 'संदेश नहीं भेजा जा सका। कृपया हमें सीधे कॉल करें।'}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <SafeIcon icon={FiSend} />
+              {isSubmitting ? 'भेजा जा रहा है…' : 'मरम्मत के लिए पूछताछ भेजें'}
+            </button>
+          </form>
+
+          <aside className="space-y-5">
+            <a
+              href="tel:+919334539594"
+              className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-200 hover:shadow-md"
+            >
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                <SafeIcon icon={FiPhone} />
+              </span>
+              <span>
+                <span className="block font-semibold text-slate-900">हमें कॉल करें</span>
+                <span className="mt-1 block text-slate-600">+91 93345 39594</span>
+              </span>
+            </a>
+
+            <a
+              href="mailto:hello@vishwakarmaelectric.in"
+              className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-200 hover:shadow-md"
+            >
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-600">
+                <SafeIcon icon={FiMail} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold text-slate-900">ईमेल</span>
+                <span className="mt-1 block break-all text-slate-600">
+                  hello@vishwakarmaelectric.in
+                </span>
+              </span>
+            </a>
+
+            <div className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
+              <div className="flex gap-4">
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                  <SafeIcon icon={FiMapPin} />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-slate-900">मुख्य शाखा</h3>
+                  <p className="mt-1 leading-relaxed text-slate-600">{mainAddress}</p>
                   <a
-                    href={info.link}
-                    target={info.link.includes('maps.google') ? '_blank' : '_self'}
-                    rel={info.link.includes('maps.google') ? 'noopener noreferrer' : ''}
-                    className="block"
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block text-sm font-semibold text-blue-600 hover:text-blue-700"
                   >
-                    <div className="flex items-start space-x-4">
-                      <div
-                        className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${info.color}20` }}
-                      >
-                        <SafeIcon icon={info.icon} style={{ color: info.color }} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-gray-900 mb-1">{info.title}</h4>
-                        <p className="text-gray-600 break-words">{info.info}</p>
-                      </div>
-                    </div>
+                    रास्ता देखें
                   </a>
                 </div>
-              ))}
+              </div>
+              <div className="mt-5 overflow-hidden rounded-xl border border-slate-200">
+                <iframe
+                  src={mapUrl}
+                  width="100%"
+                  height="280"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Vishwakarma Electric की मुख्य शाखा का नक्शा"
+                />
+              </div>
             </div>
 
-            {/* Map */}
-            <div className="bg-gray-200 rounded-lg overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.123456789!2d85.125111!3d25.557917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z25.557917,85.125111!5e0!3m2!1sen!2sin!4v1234567890123"
-                width="100%"
-                height="300"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Vishwakarma Electric Location"
-              />
+            <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6">
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-amber-50 text-xl text-amber-600">
+                <SafeIcon icon={FiMapPin} />
+              </span>
+              <div>
+                <h3 className="font-semibold text-slate-900">
+                  पुराना पता भी संपर्क के लिए उपलब्ध
+                </h3>
+                <p className="mt-1 leading-relaxed text-slate-600">{oldAddress}</p>
+              </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>

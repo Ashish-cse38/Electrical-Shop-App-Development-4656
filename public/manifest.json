@@ -1,11 +1,11 @@
 {
-  "name": "Vishwakarma Electric - Expert Electrician in Kurthaul, Patna",
+  "name": "Vishwakarma Electric - कुरथौल में उपकरण मरम्मत",
   "short_name": "Vishwakarma Electric",
-  "description": "Expert electrician services and electric shop in Kurthaul, Patna. Professional electrical solutions for homes and businesses.",
+  "description": "कुरथौल, पटना में घरेलू उपकरणों की मरम्मत।",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#3B82F6",
+  "theme_color": "#0f172a",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -49,6 +49,6 @@
       "type": "image/png"
     }
   ],
-  "categories": ["business", "utilities", "productivity"],
-  "lang": "en-IN"
+  "categories": ["business", "utilities"],
+  "lang": "hi-IN"
 }
