@@ -1,17 +1,17 @@
 import React from 'react';
-import {FiMail,FiMapPin,FiPhone,FiTool} from 'react-icons/fi';
+import {FiMail, FiMapPin, FiPhone, FiTool} from 'react-icons/fi';
 import SafeIcon from '../common/SafeIcon';
 
-const links=[
-  ['home','होम'],
-  ['services','मरम्मत की प्रक्रिया'],
-  ['products','मरम्मत वाले उपकरण'],
-  ['about','दुकान के बारे में'],
-  ['contact','संपर्क']
+const links = [
+  ['home', 'होम'],
+  ['services', 'मरम्मत की प्रक्रिया'],
+  ['products', 'मरम्मत वाले उपकरण'],
+  ['about', 'दुकान के बारे में'],
+  ['contact', 'संपर्क']
 ];
 
-const Footer=()=> {
-  const scrollToSection=(id)=> {
+const Footer = () => {
+  const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({behavior: 'smooth'});
   };
 
@@ -26,8 +26,7 @@ const Footer=()=> {
             Vishwakarma Electric
           </div>
           <p className="mt-5 max-w-sm leading-relaxed text-slate-400">
-            Punpun में घरेलू उपकरणों की मरम्मत की दुकान। हम उपकरणों की मरम्मत करते हैं, बिक्री नहीं।
-            मुख्य शाखा NH-83 पर Bandh chauraha के पास है।
+            Punpun में घरेलू उपकरणों की मरम्मत की दुकान। हम उपकरणों की मरम्मत करते हैं, बिक्री नहीं। मुख्य शाखा NH-83 पर Bandh chauraha के पास है।
           </p>
         </div>
 
@@ -36,11 +35,11 @@ const Footer=()=> {
             जानकारी
           </h2>
           <ul className="mt-5 space-y-3">
-            {links.map(([id,label])=> (
+            {links.map(([id, label]) => (
               <li key={id}>
                 <button
                   type="button"
-                  onClick={()=> scrollToSection(id)}
+                  onClick={() => scrollToSection(id)}
                   className="text-slate-400 transition hover:text-blue-300"
                 >
                   {label}
@@ -61,6 +60,13 @@ const Footer=()=> {
             >
               <SafeIcon icon={FiPhone} className="text-blue-300" />
               +91 93345 39594
+            </a>
+            <a
+              href="tel:+919470476212"
+              className="flex items-center gap-3 text-slate-400 transition hover:text-blue-300"
+            >
+              <SafeIcon icon={FiPhone} className="text-blue-300" />
+              +91 94704 76212
             </a>
             <a
               href="mailto:hello@vishwakarmaelectric.in"

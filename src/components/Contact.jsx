@@ -19,8 +19,8 @@ const repairOptions = [
   ['other-appliance', 'दूसरा उपकरण']
 ];
 
-const mainAddress = 'Shiv nagar, Punpun, Bandh chauraha, NH-83, Pin code - 804453';
-const oldAddress = 'Rajendra Awasiya School, Ramesh Colony, Dariyapur Road, Kurthaul 804453';
+const mainAddress = 'Shiv nagar,Punpun,Bandh chauraha,NH-83,Pin code - 804453';
+const oldAddress = 'Rajendra Awasiya School,Ramesh Colony,Dariyapur Road,Kurthaul 804453';
 const mapAddress = 'G445+C3';
 const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapAddress)}&output=embed`;
 const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
@@ -32,14 +32,8 @@ const Contact = () => {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    const fieldValue = name === 'phone'
-      ? value.replace(/[^0-9]/g, '').slice(0, 10)
-      : value;
-
-    setFormData((current) => ({
-      ...current,
-      [name]: fieldValue
-    }));
+    const fieldValue = name === 'phone' ? value.replace(/[^0-9]/g, '').slice(0, 10) : value;
+    setFormData((current) => ({ ...current, [name]: fieldValue }));
   };
 
   const handleSubmit = async (event) => {
@@ -71,7 +65,7 @@ const Contact = () => {
             उपकरण की मरम्मत करवानी है?
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            बताइए किस उपकरण में समस्या है, या दुकान आने से पहले हमें कॉल करें।
+            बताइए किस उपकरण में समस्या है,या दुकान आने से पहले हमें कॉल करें।
           </p>
         </div>
 
@@ -95,7 +89,6 @@ const Contact = () => {
                   placeholder="नाम"
                 />
               </label>
-
               <label className="space-y-2 text-sm font-medium text-slate-700">
                 ईमेल
                 <input
@@ -130,7 +123,6 @@ const Contact = () => {
                   title="कृपया 10 अंकों का फ़ोन नंबर दर्ज करें"
                 />
               </label>
-
               <label className="space-y-2 text-sm font-medium text-slate-700">
                 उपकरण
                 <select
@@ -159,7 +151,7 @@ const Contact = () => {
                 required
                 disabled={isSubmitting}
                 className="w-full resize-y rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:opacity-60"
-                placeholder="उपकरण का मॉडल, यदि पता हो, और उसमें आ रही समस्या बताएँ"
+                placeholder="उपकरण का मॉडल,यदि पता हो,और उसमें आ रही समस्या बताएँ"
               />
             </label>
 
@@ -199,6 +191,19 @@ const Contact = () => {
               <span>
                 <span className="block font-semibold text-slate-900">हमें कॉल करें</span>
                 <span className="mt-1 block text-slate-600">+91 93345 39594</span>
+              </span>
+            </a>
+
+            <a
+              href="tel:+919470476212"
+              className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-200 hover:shadow-md"
+            >
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                <SafeIcon icon={FiPhone} />
+              </span>
+              <span>
+                <span className="block font-semibold text-slate-900">संपर्क के लिए दूसरा नंबर</span>
+                <span className="mt-1 block text-slate-600">+91 94704 76212</span>
               </span>
             </a>
 
