@@ -1,17 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React,{useEffect,useState} from 'react';
+import { BrowserRouter as Router,Routes,Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
 import Products from './components/Products';
 import About from './components/About';
+import ShopPhotos from './components/ShopPhotos';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CursorFollower from './components/CursorFollower';
 import './App.css';
 
 function App() {
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop,setIsDesktop]=useState(false);
 
   useEffect(() => {
     const checkDevice = () => {
@@ -19,9 +20,8 @@ function App() {
     };
 
     checkDevice();
-    window.addEventListener('resize', checkDevice);
-
-    return () => window.removeEventListener('resize', checkDevice);
+    window.addEventListener('resize',checkDevice);
+    return () => window.removeEventListener('resize',checkDevice);
   }, []);
 
   return (
@@ -31,15 +31,19 @@ function App() {
         <Navbar />
         <main>
           <Routes>
-            <Route path="/" element={
-              <>
-                <Hero />
-                <Services />
-                <Products />
-                <About />
-                <Contact />
-              </>
-            } />
+            <Route
+              path="/"
+              element={
+                <>
+                  <Hero />
+                  <Services />
+                  <Products />
+                  <About />
+                  <ShopPhotos />
+                  <Contact />
+                </>
+              }
+            />
           </Routes>
         </main>
         <Footer />
