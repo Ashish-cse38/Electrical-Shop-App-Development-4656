@@ -1,7 +1,8 @@
-import React,{useEffect,useState} from 'react';
-import { BrowserRouter as Router,Routes,Route } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ShopVideo from './components/ShopVideo';
 import Services from './components/Services';
 import Products from './components/Products';
 import About from './components/About';
@@ -12,7 +13,7 @@ import CursorFollower from './components/CursorFollower';
 import './App.css';
 
 function App() {
-  const [isDesktop,setIsDesktop]=useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const checkDevice = () => {
@@ -20,8 +21,8 @@ function App() {
     };
 
     checkDevice();
-    window.addEventListener('resize',checkDevice);
-    return () => window.removeEventListener('resize',checkDevice);
+    window.addEventListener('resize', checkDevice);
+    return () => window.removeEventListener('resize', checkDevice);
   }, []);
 
   return (
@@ -36,6 +37,7 @@ function App() {
               element={
                 <>
                   <Hero />
+                  <ShopVideo />
                   <Services />
                   <Products />
                   <About />

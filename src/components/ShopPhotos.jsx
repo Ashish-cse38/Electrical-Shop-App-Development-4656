@@ -23,6 +23,7 @@ function ShopPhotos() {
             Vishwakarma Electric
           </h2>
         </div>
+
         <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">
           {photos.map((photo) => (
             <figure
